@@ -211,6 +211,9 @@ kode_status_t camera_sys_focus_mode(camera_focus_mode_t mode);
 /** @brief The lens to @p lens, CAMERA_LENS_FAR to CAMERA_LENS_NEAR (manual focus). @return Command; KODE_DENIED past CAMERA_LENS_NEAR. */
 kode_status_t camera_sys_focus_at(uint16_t lens);
 
+/** @brief The zoom of the movie being recorded, from its next frame (as camera_video_zoom()). @return Command; KODE_DENIED when none is recorded. */
+kode_status_t camera_sys_video_zoom(uint16_t zoom_x16);
+
 /* ---- Requests ----------------------------------------------------------------------------------- */
 
 /**

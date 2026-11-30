@@ -64,6 +64,15 @@ TEST_CASE("camera_video_stop waits for the movie to close", "[standard][video]")
     FAILS(camera_video_stop(), "camera_video_stop");
 }
 
+TEST_CASE("camera_video_zoom hands the zoom to the owner without a request, and is false when no movie is recorded", "[standard][video]")
+{
+    TEST_ASSERT_TRUE(camera_video_zoom(32U));
+    TEST_ASSERT_EQUAL_UINT16(32U, g_aos.video_zoom);
+    TEST_ASSERT_EQUAL_UINT32(0U, g_aos.calls);
+    g_aos.video_zoom_rc = KODE_DENIED;
+    TEST_ASSERT_FALSE(camera_video_zoom(64U));
+}
+
 TEST_CASE("camera_video_info reads the owner's movie in any context; the error is a text or NULL", "[standard][video]")
 {
     camera_video_info_t i;

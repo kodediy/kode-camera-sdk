@@ -69,6 +69,15 @@ TEST_CASE("camera_sys_focus_info and video_info are copies; NULL does nothing", 
     NO_REQUESTS();
 }
 
+TEST_CASE("camera_sys_video_zoom is a command: the owner's answer, no request", "[sys][immediates]")
+{
+    TEST_ASSERT_EQUAL(KODE_OK, camera_sys_video_zoom(32U));
+    TEST_ASSERT_EQUAL_UINT16(32U, g_aos.video_zoom);
+    g_aos.video_zoom_rc = KODE_DENIED;
+    TEST_ASSERT_EQUAL(KODE_DENIED, camera_sys_video_zoom(64U));
+    NO_REQUESTS();
+}
+
 TEST_CASE("camera_sys_setting_info: every setting, and KODE_DENIED for none or NULL", "[sys][immediates]")
 {
     camera_setting_info_t i;

@@ -655,6 +655,11 @@ void camera_sys_focus_info(camera_focus_info_t *out)
     camera_view_focus(&i, out);
 }
 
+kode_status_t camera_sys_video_zoom(uint16_t zoom_x16)
+{
+    return camera_aos_video_zoom(zoom_x16);
+}
+
 void camera_sys_video_info(camera_video_info_t *out)
 {
     camera_aos_video_info_t i;

@@ -138,6 +138,7 @@ static volatile bool     s_cap_on;   /* the grabber's task is running      */
 static volatile bool     s_audio_lost; /* the microphone gave up; told once (camera_recorder_audio_lost()) */
 static volatile kode_status_t s_abort; /* why camera_recorder_abort() stopped it; KODE_OK if nobody did */
 static volatile bool     s_repairing;  /* camera_recorder_repair() is at work: none may begin */
+static volatile uint16_t s_zoom_x16;   /* the zoom camera_aos_video_zoom() asked while it records; 0: the start's */
 static uint32_t          s_gen;        /* under s_lock: recordings begun, to tell whose stop it was */
 static uint32_t          s_ends;       /* under s_lock: recordings that began and have ended (camera_recorder_ends()) */
 static EventGroupHandle_t s_ev;        /* REC_DONE: the recorder's task has ended and given everything back */
@@ -408,6 +409,10 @@ static got_t grab(uint32_t *last, uint64_t *tick, uint32_t *t_ms, uint32_t *len)
         return GOT_NONE;
     }
     const uint8_t *px = camera_drv_dvp_pixels(slot);
+    uint16_t const zoom = s_zoom_x16;   /* one read: camera_aos_video_zoom() may change it from any task */
+    if (zoom != 0U) {
+        r.o.zoom_x16 = zoom;
+    }
     bool const whole = (r.w == CAMERA_BSP_WIDTH) && (r.h == CAMERA_BSP_HEIGHT) && !r.o.mirror
                        && (r.o.zoom_x16 <= 16U);
     bool ok = true;
@@ -818,6 +823,7 @@ kode_status_t camera_recorder_start(const char *path, const camera_aos_video_opt
         s_abort = KODE_OK;
         s_audio_lost = false;
         s_hush_n = 0U;
+        s_zoom_x16 = 0U;   /* the movie begins with its options' zoom */
         s_gen++;
     }
     taskEXIT_CRITICAL(&s_lock);
@@ -942,6 +948,21 @@ void camera_recorder_allow(void)
 bool camera_recorder_barred(void)
 {
     return s_barred;
+}
+
+kode_status_t camera_aos_video_zoom(uint16_t zoom_x16)
+{
+    kode_status_t rc = KODE_DENIED;
+
+    /* 0 is "none", as at the start; 1..15 and over the most are brought into range. */
+    uint16_t const z = (zoom_x16 < 16U) ? 16U : ((zoom_x16 > CAMERA_RECORDER_ZOOM_MAX_X16) ? (uint16_t)CAMERA_RECORDER_ZOOM_MAX_X16 : zoom_x16);
+    taskENTER_CRITICAL(&s_lock);
+    if (s_busy && !s_stop) {
+        s_zoom_x16 = z;   /* the next frame the grabber takes is cut with it */
+        rc = KODE_OK;
+    }
+    taskEXIT_CRITICAL(&s_lock);
+    return rc;
 }
 
 void camera_aos_video_info(camera_aos_video_info_t *out)
