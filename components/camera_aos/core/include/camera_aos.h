@@ -359,7 +359,7 @@ void camera_aos_photo_free(uint8_t *jpg);
 bool camera_aos_shot_valid(const camera_aos_shot_t *shot, const char **why);
 
 /** @brief The SDK's version, put in every photo's EXIF; both layers' CAMERA_SDK_VERSION is this. */
-#define CAMERA_AOS_SDK_VERSION "0.1.0"
+#define CAMERA_AOS_SDK_VERSION "0.1.1"
 
 /** @brief Put the kept settings back to the defaults, also with no camera to write them to: the next start begins from them.
  *         What camera_settings_reset() and camera_sys_settings_reset() do when the camera is not started. */
@@ -562,6 +562,16 @@ typedef struct {
 
 /** @brief How it goes. Safe from any task. */
 void camera_aos_video_info(camera_aos_video_info_t *out);
+
+/**
+ * @brief Change the digital zoom of the movie being recorded: the next frame the recorder takes is cut with it, round the same
+ *        place (the start's pan). 0 or 16 is none, 32 is 2x, up to 256; 1..15 and more are brought into range. Does not wait;
+ *        safe from any task.
+ *
+ * @param zoom_x16 The zoom, x16.
+ * @return KODE_OK; KODE_DENIED when no movie is being recorded (or it is stopping).
+ */
+kode_status_t camera_aos_video_zoom(uint16_t zoom_x16);
 
 #ifdef __cplusplus
 }

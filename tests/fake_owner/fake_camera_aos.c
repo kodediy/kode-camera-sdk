@@ -255,6 +255,12 @@ void camera_aos_video_info(camera_aos_video_info_t *out)
     *out = g_aos.video_info;
 }
 
+kode_status_t camera_aos_video_zoom(uint16_t zoom_x16)
+{
+    g_aos.video_zoom = zoom_x16;
+    return g_aos.video_zoom_rc;
+}
+
 /* ---- The requests ----------------------------------------------------------------------------- */
 
 static void note(const camera_aos_request_t *r, uint32_t ms)

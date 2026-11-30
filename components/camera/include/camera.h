@@ -665,6 +665,20 @@ bool camera_video_start(const char *path, const camera_video_options_t *opts);
 bool camera_video_stop(void);
 
 /**
+ * @brief Change the digital zoom of the movie being recorded, as a phone's zoom while it films: the next frame is cut with it, round
+ *        the place the start's pan chose. 0 or 16 is none, 32 is 2x, up to 256 (16x); 1..15 and more are brought into range. The
+ *        movie keeps its size: a closer zoom is the same pixels made bigger. Does not wait; any task, an Active Object's too.
+ * @param zoom_x16 The zoom, x16.
+ * @return true; false when no movie is being recorded (or it is stopping).
+ */
+bool camera_video_zoom(uint16_t zoom_x16);
+
+/** @brief Defined when camera_video_zoom() is there: an app can use it and still build against an older SDK. */
+#ifndef CAMERA_HAS_VIDEO_ZOOM
+#define CAMERA_HAS_VIDEO_ZOOM 1
+#endif
+
+/**
  * @brief How the recording is going. Returns at once; any task, also an Active Object's.
  * @param[out] out Where it is written; a NULL @p out does nothing.
  */

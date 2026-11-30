@@ -36,6 +36,8 @@ typedef struct {
     const char             *ao_name;
     bool                    shot_bad;       /**< camera_aos_shot_valid() refuses.                         */
     camera_aos_video_info_t video_info;
+    kode_status_t           video_zoom_rc;  /**< What camera_aos_video_zoom() answers.                    */
+    uint16_t                video_zoom;     /**< ... and the zoom it was last given.                       */
     bool                    frame_held;     /**< camera_aos_frame_read_begin() allows a read.             */
     kode_status_t           on_event_rc;
 

@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Camera module's drivers: the fingerprint, the OV5640 over SCCB, the DVP, the JPEG encoder."
 url: "https://docs.kode.diy/modules/camera"
 repository: "https://github.com/kodediy/kode-camera-sdk.git"
@@ -26,6 +26,6 @@ targets:
 ## mode, not an update.
 dependencies:
   idf: ">=6.1"
-  kodediy/camera_bsp: {version: "==0.1.0", override_path: "../camera_bsp"}
+  kodediy/camera_bsp: {version: "==0.1.1", override_path: "../camera_bsp"}
   espressif/esp_cam_sensor: "==2.6.0"
   espressif/esp_sccb_intf: "==0.0.9"
