@@ -1049,6 +1049,11 @@ bool camera_video_stop(void)
     return ask("camera_video_stop", &r, VIDEO_MS + CALL_MS, NULL);
 }
 
+bool camera_video_zoom(uint16_t zoom_x16)
+{
+    return camera_aos_video_zoom(zoom_x16) == KODE_OK;
+}
+
 void camera_video_info(camera_video_info_t *out)
 {
     camera_aos_video_info_t i;

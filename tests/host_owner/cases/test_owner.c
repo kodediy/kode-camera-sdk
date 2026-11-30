@@ -144,6 +144,13 @@ static void forge(void)
 
 /* ---- Finding it -------------------------------------------------------------------- */
 
+TEST_CASE("camera_aos_video_zoom is refused while no movie is recorded", "[owner][video]")
+{
+    TEST_ASSERT_EQUAL(KODE_DENIED, camera_aos_video_zoom(32U));
+    TEST_ASSERT_EQUAL(KODE_DENIED, camera_aos_video_zoom(0U));
+    TEST_ASSERT_FALSE(camera_video_zoom(64U));
+}
+
 TEST_CASE("an upright v1.0 is found and streams; the end gives J3 back", "[owner]")
 {
     camera_status_t i;

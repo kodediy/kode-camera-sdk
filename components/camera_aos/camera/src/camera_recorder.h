@@ -151,6 +151,9 @@ bool camera_recorder_recording(void);
  */
 void camera_recorder_lens_moved(uint32_t from_ms, uint32_t to_ms);
 
+/** @brief The most digital zoom camera_aos_video_zoom() takes, x16 (16x), as a photo's. */
+#define CAMERA_RECORDER_ZOOM_MAX_X16  256U
+
 #ifdef __cplusplus
 }
 #endif
