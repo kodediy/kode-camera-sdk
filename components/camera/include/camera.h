@@ -673,6 +673,11 @@ bool camera_video_stop(void);
  */
 bool camera_video_zoom(uint16_t zoom_x16);
 
+/** @brief Defined when camera_video_zoom() is there: an app can use it and still build against an older SDK. */
+#ifndef CAMERA_HAS_VIDEO_ZOOM
+#define CAMERA_HAS_VIDEO_ZOOM 1
+#endif
+
 /**
  * @brief How the recording is going. Returns at once; any task, also an Active Object's.
  * @param[out] out Where it is written; a NULL @p out does nothing.
