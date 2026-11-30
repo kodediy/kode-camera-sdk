@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Camera module (KDCMR001) described: J3 positions, the OV5640's facts, the preview and still modes."
 url: "https://docs.kode.diy/modules/camera"
 repository: "https://github.com/kodediy/kode-camera-sdk.git"

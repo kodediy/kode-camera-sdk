@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Camera module for Kode Dot apps, extended layer (camera_sys.h, for Active Objects): commands, requests answered by signals, news."
 url: "https://docs.kode.diy/modules/camera"
 repository: "https://github.com/kodediy/kode-camera-sdk.git"
@@ -27,7 +27,7 @@ examples:
 ## kode-sdk comes from the app's own pin (v0.1.0 or later).
 dependencies:
   idf: ">=6.1"
-  kodediy/camera_types: {version: "==0.1.0", override_path: "../camera_types"}
-  kodediy/camera_aos: {version: "==0.1.0", override_path: "../camera_aos"}
-  kodediy/camera_drv: {version: "==0.1.0", override_path: "../camera_drv"}
-  kodediy/camera_bsp: {version: "==0.1.0", override_path: "../camera_bsp"}
+  kodediy/camera_types: {version: "==0.1.1", override_path: "../camera_types"}
+  kodediy/camera_aos: {version: "==0.1.1", override_path: "../camera_aos"}
+  kodediy/camera_drv: {version: "==0.1.1", override_path: "../camera_drv"}
+  kodediy/camera_bsp: {version: "==0.1.1", override_path: "../camera_bsp"}

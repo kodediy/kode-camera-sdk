@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The OV5640's autofocus firmware, embedded. Not carried: see NOTICE.md."
 url: "https://docs.kode.diy/modules/camera"
 repository: "https://github.com/kodediy/kode-camera-sdk.git"

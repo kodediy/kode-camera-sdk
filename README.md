@@ -84,7 +84,7 @@ dependencies:
   kodediy/camera:                                   # or kodediy/camera_sys, for the Active Object layer
     git: https://github.com/kodediy/kode-camera-sdk.git
     path: components/camera                         # or components/camera_sys
-    version: v0.1.0
+    version: v0.1.1
 ```
 
 Add `camera` (or `camera_sys`) to your component's `REQUIRES`. The rest of the SDK arrives at the same release through the layer's own manifest. Your `sdkconfig.defaults` sets `CONFIG_KODEOS_RADIO=y`, because the Dot's C5 switches J3's supply and the microSD's, and these five lines, which choose the OV5640's format table the SDK starts from:
