@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Camera module for Kode Dot apps, standard layer (camera.h, for tasks): frames, photos and pictures from the OV5640."
 url: "https://docs.kode.diy/modules/camera"
 repository: "https://github.com/kodediy/kode-camera-sdk.git"
@@ -29,7 +29,7 @@ examples:
 ## kode_sys.h, kqp.h). Two pins of kodediy/kode at two refs cannot be solved.
 dependencies:
   idf: ">=6.1"
-  kodediy/camera_types: {version: "==0.1.0", override_path: "../camera_types"}
-  kodediy/camera_aos: {version: "==0.1.0", override_path: "../camera_aos"}
-  kodediy/camera_drv: {version: "==0.1.0", override_path: "../camera_drv"}
-  kodediy/camera_bsp: {version: "==0.1.0", override_path: "../camera_bsp"}
+  kodediy/camera_types: {version: "==0.1.1", override_path: "../camera_types"}
+  kodediy/camera_aos: {version: "==0.1.1", override_path: "../camera_aos"}
+  kodediy/camera_drv: {version: "==0.1.1", override_path: "../camera_drv"}
+  kodediy/camera_bsp: {version: "==0.1.1", override_path: "../camera_bsp"}

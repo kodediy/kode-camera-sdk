@@ -27,7 +27,7 @@ extern "C" {
 #endif
 
 /** @brief This SDK's version. */
-#define CAMERA_SDK_VERSION "0.1.0"
+#define CAMERA_SDK_VERSION "0.1.1"
 
 /** @brief The longest path the SDK takes, with its end: 90 characters (the AO_Storage doors' limit is 96 with the end). */
 #define CAMERA_PATH_MAX 91U

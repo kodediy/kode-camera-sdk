@@ -359,7 +359,7 @@ void camera_aos_photo_free(uint8_t *jpg);
 bool camera_aos_shot_valid(const camera_aos_shot_t *shot, const char **why);
 
 /** @brief The SDK's version, put in every photo's EXIF; both layers' CAMERA_SDK_VERSION is this. */
-#define CAMERA_AOS_SDK_VERSION "0.1.0"
+#define CAMERA_AOS_SDK_VERSION "0.1.1"
 
 /** @brief Put the kept settings back to the defaults, also with no camera to write them to: the next start begins from them.
  *         What camera_settings_reset() and camera_sys_settings_reset() do when the camera is not started. */
