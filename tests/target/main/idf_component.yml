@@ -1,11 +1,11 @@
-## kode-sdk at its release v0.1.5, as an app for kodeOS pins it. This tree's own components come
+## kode-sdk at its release v0.1.6, as an app for kodeOS pins it. This tree's own components come
 ## by path: the target build checks the code in the checkout, never a tag.
 dependencies:
   idf: { version: "~6.1.0" }
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6
   kodediy/camera:
     override_path: "../../../components/camera"
   kodediy/camera_sys:

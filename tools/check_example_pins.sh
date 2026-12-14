@@ -28,7 +28,7 @@
 #      camera_aos.h, which goes into every photo's EXIF), and the README tells
 #      an app to pin kodediy/camera at that release, `vX`.
 #
-# Today the pin is kode-sdk's release v0.1.5 (API v4).
+# Today the pin is kode-sdk's release v0.1.6 (API v4).
 #
 #   usage: tools/check_example_pins.sh
 #   exit:  0 the pins agree and are pins, 1 otherwise

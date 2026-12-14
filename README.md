@@ -80,7 +80,7 @@ dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6
   kodediy/camera:                                   # or kodediy/camera_sys, for the Active Object layer
     git: https://github.com/kodediy/kode-camera-sdk.git
     path: components/camera                         # or components/camera_sys
