@@ -7,7 +7,7 @@ cmake_minimum_required(VERSION 3.16)
 # fetches every layer kodeOS depends on and configures them all, and some of what they need (esp_eth, for the
 # C5's link) does not exist for `linux`. One shallow clone instead, kept in tests/ (.gitignore) and shared with
 # tests/host_ao; delete it to fetch again.
-set(KODE_SDK_VERSION "v0.1.5")
+set(KODE_SDK_VERSION "v0.1.6")
 set(KODE_SDK_DIR "${CMAKE_CURRENT_LIST_DIR}/../kode-sdk-${KODE_SDK_VERSION}")
 if(NOT EXISTS "${KODE_SDK_DIR}/components/kode_sys/include/kode_sys.h")
     file(REMOVE_RECURSE "${KODE_SDK_DIR}")

@@ -287,7 +287,7 @@ bool camera_sys_is_present(void);
 /** @brief How the camera is doing, copied into @p out (news_dropped and answers_dropped included). @return KODE_OK; KODE_DENIED when @p out is NULL. */
 kode_status_t camera_sys_status_read(camera_status_t *out);
 
-/** @brief The J3 position set for one of the module's lines (as camera_header_position()); 0 for none. */
+/** @brief The J3 pin set for one of the module's lines, as kode_sys_exp_*() names it (as camera_header_position()); 0 for none. */
 uint8_t camera_sys_header_position(uint8_t pos);
 
 /** @brief How the autofocus is doing. A NULL @p out does nothing. */

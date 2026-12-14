@@ -1,4 +1,4 @@
-## kode-sdk at its release v0.1.5 (API v4), as an app for kodeOS pins it: one pin, and everything
+## kode-sdk at its release v0.1.6 (API v4), as an app for kodeOS pins it: one pin, and everything
 ## below its facade (kode_sys, kaos, kqp, khal, kdrv, klog, kbsp, QP/C) arrives at the same commit.
 ## The Camera SDK comes from this checkout; an app outside this repository pins kodediy/camera
 ## from git instead, at a release:
@@ -15,7 +15,7 @@ dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6
   kodediy/camera:
     override_path: "../../../components/camera"
   kodediy/camera_types:
