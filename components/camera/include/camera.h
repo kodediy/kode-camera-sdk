@@ -190,11 +190,15 @@ bool camera_wait_present(uint32_t ms);
 bool camera_status(camera_status_t *out);
 
 /**
- * @brief The J3 position that was SET for one of the module's lines, for kode_sys_exp_*(): where it
- *        arrives on the camera held, for its revision and its way round. It answers what the SDK
+ * @brief The J3 pin that was SET for one of the module's lines, as kode_sys_exp_*() names it: where
+ *        it arrives on the camera held, for its revision and its way round. It answers what the SDK
  *        applied when it found the camera; it moves nothing. Returns at once.
+ *
+ * kode-sdk up to v0.1.5 names J3's pins by position, and this answers the position. From v0.1.6 it
+ * names them by the IO printed beside each hole, and this answers that IO: positions 1-7 are
+ * IO8-IO14, and 8-14 are IO21, 19, 20, 17, 18, 15 and 16.
  * @param pos A CAMERA_BSP_POSITION_* name (the v1.0 module's, upright).
- * @return The position, 1..CAMERA_BSP_POSITION_COUNT; 0 for none (no camera held, or a @p pos that is
+ * @return The pin; 0 for none (no camera held, or a @p pos that is
  *         not a line of the module).
  */
 uint8_t camera_header_position(uint8_t pos);

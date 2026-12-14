@@ -34,7 +34,7 @@ body:
     attributes:
       label: kode-sdk version
       description: The `kodediy/kode` entry of the same `idf_component.yml`.
-      placeholder: v0.1.5
+      placeholder: v0.1.6
     validations:
       required: true
 

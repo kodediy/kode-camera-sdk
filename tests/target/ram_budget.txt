@@ -2,7 +2,7 @@
 #
 #   ../../tools/check_ram.sh build/camera_target.elf ram_budget.txt
 #
-# This project links kode-sdk at v0.1.5 (API v4) with every Camera component on top - both
+# This project links kode-sdk at v0.1.6 (API v4) with every Camera component on top - both
 # layers, camera.h and camera_sys.h - and CONFIG_KODEOS_RADIO=y as every app of the module needs it, so
 # what it takes of the ESP32-P4's 640 KB of internal RAM at link time is what an app that uses the module
 # starts with. Nearly all of it is kode-sdk's. The module's own statics are the owner's Active Object - its

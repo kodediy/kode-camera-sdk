@@ -530,9 +530,36 @@ static const char *side(void)
 
 /* ---- The header -------------------------------------------------------------------- */
 
+/* J3's pins as kode_sys_exp_lend() names them, by position (position k is EXP_k on the Kode's
+ * schematic). Up to kode-sdk v0.1.5 it names them by position, 1 to 14. From v0.1.6 it names them by
+ * the IO printed beside each hole, the P4 GPIO behind it (KODE_SYS_EXP_IO_FIRST says which):
+ * EXP_1-EXP_7 are IO8-IO14, and EXP_8-EXP_14 are IO21, 19, 20, 17, 18, 15 and 16. kode_sys_exp_lend()
+ * answers the GPIOs in the order asked, so s.gpio[] stays indexed by position with both. */
+#if defined(KODE_SYS_EXP_IO_FIRST)
+_Static_assert((KODE_SYS_EXP_IO_FIRST == 8U) && (KODE_SYS_EXP_IO_LAST == 21U),
+               "J3 is IO8-IO21 on the Kode Dot: a header with other pins needs its own table here");
+static const uint8_t J3_PIN[CAMERA_BSP_POSITION_COUNT] = {
+    8U, 9U, 10U, 11U, 12U, 13U, 14U, 21U, 19U, 20U, 17U, 18U, 15U, 16U,
+};
+#else
+static const uint8_t J3_PIN[CAMERA_BSP_POSITION_COUNT] = {
+    1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U, 10U, 11U, 12U, 13U, 14U,
+};
+#endif
+
+/** @brief The name kode_sys_exp_*() gives J3's position @p pos (1 to 14); 0 for none. */
+static uint8_t j3_pin(uint8_t pos)
+{
+    if ((pos < 1U) || (pos > CAMERA_BSP_POSITION_COUNT)) {
+        return 0U;
+    }
+    return J3_PIN[pos - 1U];
+}
+
 static bool lend(void)
 {
     uint8_t pos[CAMERA_BSP_POSITION_COUNT];
+    uint8_t pin[CAMERA_BSP_POSITION_COUNT];
     uint8_t g[CAMERA_BSP_POSITION_COUNT];
 
     if (s.lent) {
@@ -540,8 +567,9 @@ static bool lend(void)
     }
     for (uint8_t i = 0U; i < CAMERA_BSP_POSITION_COUNT; i++) {
         pos[i] = (uint8_t)(i + 1U);
+        pin[i] = j3_pin(pos[i]);
     }
-    kode_status_t const rc = kode_sys_exp_lend(pos, CAMERA_BSP_POSITION_COUNT, CAMERA_BSP_LOAN_TAG, g);
+    kode_status_t const rc = kode_sys_exp_lend(pin, CAMERA_BSP_POSITION_COUNT, CAMERA_BSP_LOAN_TAG, g);
     if (rc != KODE_OK) {
         if (!s.said) {
             KLOG_W(TAG, "J3 is not free (%d): the console's `exp`, or another module's SDK, "
@@ -2688,7 +2716,8 @@ uint8_t camera_aos_header_position(uint8_t pos)
     taskENTER_CRITICAL(&s_lock);
     uint8_t const at = s_header[pos];
     taskEXIT_CRITICAL(&s_lock);
-    return s_started ? at : 0U;
+    /* s_header[] holds positions; kode_sys_exp_*() calls them what J3_PIN says. */
+    return s_started ? j3_pin(at) : 0U;
 }
 
 /* ---- What the Active Object's signals do (camera_ao.h) ------------------------------------ */

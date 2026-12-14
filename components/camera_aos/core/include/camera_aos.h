@@ -237,9 +237,9 @@ typedef void (*camera_aos_event_callback_t)(uint8_t ev, uint32_t arg, void *ctx)
 kode_status_t camera_aos_on_event(camera_aos_event_callback_t fn, void *ctx);
 
 /**
- * @brief The J3 position the signal of upright position @p pos (a
+ * @brief The J3 pin the signal of upright position @p pos (a
  *        CAMERA_BSP_POSITION_*) arrives on, for the module held: its revision
- *        and its way round. 0 with no camera held.
+ *        and its way round, as kode_sys_exp_*() names it. 0 with no camera held.
  */
 uint8_t camera_aos_header_position(uint8_t pos);
 
@@ -359,7 +359,7 @@ void camera_aos_photo_free(uint8_t *jpg);
 bool camera_aos_shot_valid(const camera_aos_shot_t *shot, const char **why);
 
 /** @brief The SDK's version, put in every photo's EXIF; both layers' CAMERA_SDK_VERSION is this. */
-#define CAMERA_AOS_SDK_VERSION "0.1.1"
+#define CAMERA_AOS_SDK_VERSION "0.1.2"
 
 /** @brief Put the kept settings back to the defaults, also with no camera to write them to: the next start begins from them.
  *         What camera_settings_reset() and camera_sys_settings_reset() do when the camera is not started. */
