@@ -237,9 +237,9 @@ typedef void (*camera_aos_event_callback_t)(uint8_t ev, uint32_t arg, void *ctx)
 kode_status_t camera_aos_on_event(camera_aos_event_callback_t fn, void *ctx);
 
 /**
- * @brief The J3 position the signal of upright position @p pos (a
+ * @brief The J3 pin the signal of upright position @p pos (a
  *        CAMERA_BSP_POSITION_*) arrives on, for the module held: its revision
- *        and its way round. 0 with no camera held.
+ *        and its way round, as kode_sys_exp_*() names it. 0 with no camera held.
  */
 uint8_t camera_aos_header_position(uint8_t pos);
 
